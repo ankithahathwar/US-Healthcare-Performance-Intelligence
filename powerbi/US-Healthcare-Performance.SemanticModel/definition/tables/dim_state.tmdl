@@ -1,0 +1,161 @@
+table dim_state
+	lineageTag: 7c2f3dc9-5d44-4784-92fa-a752b4912fdf
+
+	column State
+		dataType: string
+		lineageTag: 20077077-9522-4c56-a455-0a2c0c42bedf
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a523d8-557d-4529-84fb-4f7cd99dd35c
+		summarizeBy: sum
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	column Female_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: ea962acb-073e-4c6f-b017-a7a2afc3c25a
+		summarizeBy: sum
+		sourceColumn: Female_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Median_Age
+		dataType: double
+		lineageTag: 75339d1d-f614-4741-a3e7-729374260f43
+		summarizeBy: sum
+		sourceColumn: Median_Age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Under18_Pct
+		dataType: double
+		lineageTag: c1f6ed02-c17b-4d78-bf84-4dc530fa5d28
+		summarizeBy: sum
+		sourceColumn: Under18_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age65Plus_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 11cb629b-97d0-490a-962a-104ba792bbc3
+		summarizeBy: sum
+		sourceColumn: Age65Plus_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age65Plus_Pct
+		dataType: double
+		lineageTag: fb9b6f5a-9a2c-465f-901c-136f0d07bb8b
+		summarizeBy: sum
+		sourceColumn: Age65Plus_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column State_Code
+		dataType: string
+		lineageTag: 804ee521-4a8f-4236-becc-322d6bfa883f
+		summarizeBy: none
+		sourceColumn: State_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MSPB Reference Group' =
+			
+			VAR CurrentState = 'dim_state'[State_Code]
+			VAR MatchingRows =
+			    COUNTROWS(
+			        FILTER(
+			            'Medicare_Hospital_Spending_Per_Patient-State',
+			            'Medicare_Hospital_Spending_Per_Patient-State'[State]
+			                = CurrentState
+			        )
+			    )
+			VAR SpendingRatio =
+			    LOOKUPVALUE(
+			        'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio],
+			        'Medicare_Hospital_Spending_Per_Patient-State'[State],
+			        CurrentState
+			    )
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    MatchingRows = 0, "Unreported",
+			    MatchingRows > 1, "Check duplicate periods",
+			    ISBLANK(SpendingRatio), "Unreported",
+			    SpendingRatio < 1, "Below reference",
+			    SpendingRatio > 1, "Above reference",
+			    "At reference"
+			)
+		lineageTag: 5276242b-5482-41a2-b7f5-1ba0254a700c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\population.csv"),[Delimiter=",", Columns=213, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Label (Grouping)", type text}, {"United States!!Estimate", type number}, {"United States!!Margin of Error", type text}, {"United States!!Percent", type text}, {"United States!!Percent Margin of Error", type text}, {"Alabama!!Estimate", type text}, {"Alabama!!Margin of Error", type text}, {"Alabama!!Percent", type text}, {"Alabama!!Percent Margin of Error", type text}, {"Alaska!!Estimate", type text}, {"Alaska!!Margin of Error", type text}, {"Alaska!!Percent", type text}, {"Alaska!!Percent Margin of Error", type text}, {"Arizona!!Estimate", type number}, {"Arizona!!Margin of Error", type text}, {"Arizona!!Percent", type text}, {"Arizona!!Percent Margin of Error", type text}, {"Arkansas!!Estimate", type text}, {"Arkansas!!Margin of Error", type text}, {"Arkansas!!Percent", type text}, {"Arkansas!!Percent Margin of Error", type text}, {"California!!Estimate", type number}, {"California!!Margin of Error", type text}, {"California!!Percent", type text}, {"California!!Percent Margin of Error", type text}, {"Colorado!!Estimate", type number}, {"Colorado!!Margin of Error", type text}, {"Colorado!!Percent", type text}, {"Colorado!!Percent Margin of Error", type text}, {"Connecticut!!Estimate", type text}, {"Connecticut!!Margin of Error", type text}, {"Connecticut!!Percent", type text}, {"Connecticut!!Percent Margin of Error", type text}, {"Delaware!!Estimate", type text}, {"Delaware!!Margin of Error", type text}, {"Delaware!!Percent", type text}, {"Delaware!!Percent Margin of Error", type text}, {"District of Columbia!!Estimate", type text}, {"District of Columbia!!Margin of Error", type text}, {"District of Columbia!!Percent", type text}, {"District of Columbia!!Percent Margin of Error", type text}, {"Florida!!Estimate", type number}, {"Florida!!Margin of Error", type text}, {"Florida!!Percent", type text}, {"Florida!!Percent Margin of Error", type text}, {"Georgia!!Estimate", type number}, {"Georgia!!Margin of Error", type text}, {"Georgia!!Percent", type text}, {"Georgia!!Percent Margin of Error", type text}, {"Hawaii!!Estimate", type text}, {"Hawaii!!Margin of Error", type text}, {"Hawaii!!Percent", type text}, {"Hawaii!!Percent Margin of Error", type text}, {"Idaho!!Estimate", type text}, {"Idaho!!Margin of Error", type text}, {"Idaho!!Percent", type text}, {"Idaho!!Percent Margin of Error", type text}, {"Illinois!!Estimate", type number}, {"Illinois!!Margin of Error", type text}, {"Illinois!!Percent", type text}, {"Illinois!!Percent Margin of Error", type text}, {"Indiana!!Estimate", type number}, {"Indiana!!Margin of Error", type text}, {"Indiana!!Percent", type text}, {"Indiana!!Percent Margin of Error", type text}, {"Iowa!!Estimate", type text}, {"Iowa!!Margin of Error", type text}, {"Iowa!!Percent", type text}, {"Iowa!!Percent Margin of Error", type text}, {"Kansas!!Estimate", type text}, {"Kansas!!Margin of Error", type text}, {"Kansas!!Percent", type text}, {"Kansas!!Percent Margin of Error", type text}, {"Kentucky!!Estimate", type number}, {"Kentucky!!Margin of Error", type text}, {"Kentucky!!Percent", type text}, {"Kentucky!!Percent Margin of Error", type text}, {"Louisiana!!Estimate", type text}, {"Louisiana!!Margin of Error", type text}, {"Louisiana!!Percent", type text}, {"Louisiana!!Percent Margin of Error", type text}, {"Maine!!Estimate", type text}, {"Maine!!Margin of Error", type text}, {"Maine!!Percent", type text}, {"Maine!!Percent Margin of Error", type text}, {"Maryland!!Estimate", type text}, {"Maryland!!Margin of Error", type text}, {"Maryland!!Percent", type text}, {"Maryland!!Percent Margin of Error", type text}, {"Massachusetts!!Estimate", type text}, {"Massachusetts!!Margin of Error", type text}, {"Massachusetts!!Percent", type text}, {"Massachusetts!!Percent Margin of Error", type text}, {"Michigan!!Estimate", type text}, {"Michigan!!Margin of Error", type text}, {"Michigan!!Percent", type text}, {"Michigan!!Percent Margin of Error", type text}, {"Minnesota!!Estimate", type text}, {"Minnesota!!Margin of Error", type text}, {"Minnesota!!Percent", type text}, {"Minnesota!!Percent Margin of Error", type text}, {"Mississippi!!Estimate", type text}, {"Mississippi!!Margin of Error", type text}, {"Mississippi!!Percent", type text}, {"Mississippi!!Percent Margin of Error", type text}, {"Missouri!!Estimate", type number}, {"Missouri!!Margin of Error", type text}, {"Missouri!!Percent", type text}, {"Missouri!!Percent Margin of Error", type text}, {"Montana!!Estimate", type text}, {"Montana!!Margin of Error", type text}, {"Montana!!Percent", type text}, {"Montana!!Percent Margin of Error", type text}, {"Nebraska!!Estimate", type number}, {"Nebraska!!Margin of Error", type text}, {"Nebraska!!Percent", type text}, {"Nebraska!!Percent Margin of Error", type text}, {"Nevada!!Estimate", type number}, {"Nevada!!Margin of Error", type text}, {"Nevada!!Percent", type text}, {"Nevada!!Percent Margin of Error", type text}, {"New Hampshire!!Estimate", type text}, {"New Hampshire!!Margin of Error", type text}, {"New Hampshire!!Percent", type text}, {"New Hampshire!!Percent Margin of Error", type text}, {"New Jersey!!Estimate", type text}, {"New Jersey!!Margin of Error", type text}, {"New Jersey!!Percent", type text}, {"New Jersey!!Percent Margin of Error", type text}, {"New Mexico!!Estimate", type text}, {"New Mexico!!Margin of Error", type text}, {"New Mexico!!Percent", type text}, {"New Mexico!!Percent Margin of Error", type text}, {"New York!!Estimate", type number}, {"New York!!Margin of Error", type text}, {"New York!!Percent", type text}, {"New York!!Percent Margin of Error", type text}, {"North Carolina!!Estimate", type number}, {"North Carolina!!Margin of Error", type text}, {"North Carolina!!Percent", type text}, {"North Carolina!!Percent Margin of Error", type text}, {"North Dakota!!Estimate", type text}, {"North Dakota!!Margin of Error", type text}, {"North Dakota!!Percent", type text}, {"North Dakota!!Percent Margin of Error", type text}, {"Ohio!!Estimate", type number}, {"Ohio!!Margin of Error", type text}, {"Ohio!!Percent", type text}, {"Ohio!!Percent Margin of Error", type text}, {"Oklahoma!!Estimate", type number}, {"Oklahoma!!Margin of Error", type text}, {"Oklahoma!!Percent", type text}, {"Oklahoma!!Percent Margin of Error", type text}, {"Oregon!!Estimate", type number}, {"Oregon!!Margin of Error", type text}, {"Oregon!!Percent", type text}, {"Oregon!!Percent Margin of Error", type text}, {"Pennsylvania!!Estimate", type number}, {"Pennsylvania!!Margin of Error", type text}, {"Pennsylvania!!Percent", type text}, {"Pennsylvania!!Percent Margin of Error", type text}, {"Rhode Island!!Estimate", type text}, {"Rhode Island!!Margin of Error", type text}, {"Rhode Island!!Percent", type text}, {"Rhode Island!!Percent Margin of Error", type text}, {"South Carolina!!Estimate", type text}, {"South Carolina!!Margin of Error", type text}, {"South Carolina!!Percent", type text}, {"South Carolina!!Percent Margin of Error", type text}, {"South Dakota!!Estimate", type text}, {"South Dakota!!Margin of Error", type text}, {"South Dakota!!Percent", type text}, {"South Dakota!!Percent Margin of Error", type text}, {"Tennessee!!Estimate", type number}, {"Tennessee!!Margin of Error", type text}, {"Tennessee!!Percent", type text}, {"Tennessee!!Percent Margin of Error", type text}, {"Texas!!Estimate", type number}, {"Texas!!Margin of Error", type text}, {"Texas!!Percent", type text}, {"Texas!!Percent Margin of Error", type text}, {"Utah!!Estimate", type number}, {"Utah!!Margin of Error", type text}, {"Utah!!Percent", type text}, {"Utah!!Percent Margin of Error", type text}, {"Vermont!!Estimate", type text}, {"Vermont!!Margin of Error", type text}, {"Vermont!!Percent", type text}, {"Vermont!!Percent Margin of Error", type text}, {"Virginia!!Estimate", type number}, {"Virginia!!Margin of Error", type text}, {"Virginia!!Percent", type text}, {"Virginia!!Percent Margin of Error", type text}, {"Washington!!Estimate", type number}, {"Washington!!Margin of Error", type text}, {"Washington!!Percent", type text}, {"Washington!!Percent Margin of Error", type text}, {"West Virginia!!Estimate", type text}, {"West Virginia!!Margin of Error", type text}, {"West Virginia!!Percent", type text}, {"West Virginia!!Percent Margin of Error", type text}, {"Wisconsin!!Estimate", type number}, {"Wisconsin!!Margin of Error", type text}, {"Wisconsin!!Percent", type text}, {"Wisconsin!!Percent Margin of Error", type text}, {"Wyoming!!Estimate", type text}, {"Wyoming!!Margin of Error", type text}, {"Wyoming!!Percent", type text}, {"Wyoming!!Percent Margin of Error", type text}, {"Puerto Rico!!Estimate", type text}, {"Puerto Rico!!Margin of Error", type text}, {"Puerto Rico!!Percent", type text}, {"Puerto Rico!!Percent Margin of Error", type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 0, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "Label (Grouping)", "United States!!Estimate", "United States!!Margin of Error", "United States!!Percent", "United States!!Percent Margin of Error", "Alabama!!Estimate", "Alabama!!Margin of Error", "Alabama!!Percent", "Alabama!!Percent Margin of Error", "Alaska!!Estimate", "Alaska!!Margin of Error", "Alaska!!Percent", "Alaska!!Percent Margin of Error", "Arizona!!Estimate", "Arizona!!Margin of Error", "Arizona!!Percent", "Arizona!!Percent Margin of Error", "Arkansas!!Estimate", "Arkansas!!Margin of Error", "Arkansas!!Percent", "Arkansas!!Percent Margin of Error", "California!!Estimate", "California!!Margin of Error", "California!!Percent", "California!!Percent Margin of Error", "Colorado!!Estimate", "Colorado!!Margin of Error", "Colorado!!Percent", "Colorado!!Percent Margin of Error", "Connecticut!!Estimate", "Connecticut!!Margin of Error", "Connecticut!!Percent", "Connecticut!!Percent Margin of Error", "Delaware!!Estimate", "Delaware!!Margin of Error", "Delaware!!Percent", "Delaware!!Percent Margin of Error", "District of Columbia!!Estimate", "District of Columbia!!Margin of Error", "District of Columbia!!Percent", "District of Columbia!!Percent Margin of Error", "Florida!!Estimate", "Florida!!Margin of Error", "Florida!!Percent", "Florida!!Percent Margin of Error", "Georgia!!Estimate", "Georgia!!Margin of Error", "Georgia!!Percent", "Georgia!!Percent Margin of Error", "Hawaii!!Estimate", "Hawaii!!Margin of Error", "Hawaii!!Percent", "Hawaii!!Percent Margin of Error", "Idaho!!Estimate", "Idaho!!Margin of Error", "Idaho!!Percent", "Idaho!!Percent Margin of Error", "Illinois!!Estimate", "Illinois!!Margin of Error", "Illinois!!Percent", "Illinois!!Percent Margin of Error", "Indiana!!Estimate", "Indiana!!Margin of Error", "Indiana!!Percent", "Indiana!!Percent Margin of Error", "Iowa!!Estimate", "Iowa!!Margin of Error", "Iowa!!Percent", "Iowa!!Percent Margin of Error", "Kansas!!Estimate", "Kansas!!Margin of Error", "Kansas!!Percent", "Kansas!!Percent Margin of Error", "Kentucky!!Estimate", "Kentucky!!Margin of Error", "Kentucky!!Percent", "Kentucky!!Percent Margin of Error", "Louisiana!!Estimate", "Louisiana!!Margin of Error", "Louisiana!!Percent", "Louisiana!!Percent Margin of Error", "Maine!!Estimate", "Maine!!Margin of Error", "Maine!!Percent", "Maine!!Percent Margin of Error", "Maryland!!Estimate", "Maryland!!Margin of Error", "Maryland!!Percent", "Maryland!!Percent Margin of Error", "Massachusetts!!Estimate", "Massachusetts!!Margin of Error", "Massachusetts!!Percent", "Massachusetts!!Percent Margin of Error", "Michigan!!Estimate", "Michigan!!Margin of Error", "Michigan!!Percent", "Michigan!!Percent Margin of Error", "Minnesota!!Estimate", "Minnesota!!Margin of Error", "Minnesota!!Percent", "Minnesota!!Percent Margin of Error", "Mississippi!!Estimate", "Mississippi!!Margin of Error", "Mississippi!!Percent", "Mississippi!!Percent Margin of Error", "Missouri!!Estimate", "Missouri!!Margin of Error", "Missouri!!Percent", "Missouri!!Percent Margin of Error", "Montana!!Estimate", "Montana!!Margin of Error", "Montana!!Percent", "Montana!!Percent Margin of Error", "Nebraska!!Estimate", "Nebraska!!Margin of Error", "Nebraska!!Percent", "Nebraska!!Percent Margin of Error", "Nevada!!Estimate", "Nevada!!Margin of Error", "Nevada!!Percent", "Nevada!!Percent Margin of Error", "New Hampshire!!Estimate", "New Hampshire!!Margin of Error", "New Hampshire!!Percent", "New Hampshire!!Percent Margin of Error", "New Jersey!!Estimate", "New Jersey!!Margin of Error", "New Jersey!!Percent", "New Jersey!!Percent Margin of Error", "New Mexico!!Estimate", "New Mexico!!Margin of Error", "New Mexico!!Percent", "New Mexico!!Percent Margin of Error", "New York!!Estimate", "New York!!Margin of Error", "New York!!Percent", "New York!!Percent Margin of Error", "North Carolina!!Estimate", "North Carolina!!Margin of Error", "North Carolina!!Percent", "North Carolina!!Percent Margin of Error", "North Dakota!!Estimate", "North Dakota!!Margin of Error", "North Dakota!!Percent", "North Dakota!!Percent Margin of Error", "Ohio!!Estimate", "Ohio!!Margin of Error", "Ohio!!Percent", "Ohio!!Percent Margin of Error", "Oklahoma!!Estimate", "Oklahoma!!Margin of Error", "Oklahoma!!Percent", "Oklahoma!!Percent Margin of Error", "Oregon!!Estimate", "Oregon!!Margin of Error", "Oregon!!Percent", "Oregon!!Percent Margin of Error", "Pennsylvania!!Estimate", "Pennsylvania!!Margin of Error", "Pennsylvania!!Percent", "Pennsylvania!!Percent Margin of Error", "Rhode Island!!Estimate", "Rhode Island!!Margin of Error", "Rhode Island!!Percent", "Rhode Island!!Percent Margin of Error", "South Carolina!!Estimate", "South Carolina!!Margin of Error", "South Carolina!!Percent", "South Carolina!!Percent Margin of Error", "South Dakota!!Estimate", "South Dakota!!Margin of Error", "South Dakota!!Percent", "South Dakota!!Percent Margin of Error", "Tennessee!!Estimate", "Tennessee!!Margin of Error", "Tennessee!!Percent", "Tennessee!!Percent Margin of Error", "Texas!!Estimate", "Texas!!Margin of Error", "Texas!!Percent", "Texas!!Percent Margin of Error", "Utah!!Estimate", "Utah!!Margin of Error", "Utah!!Percent", "Utah!!Percent Margin of Error", "Vermont!!Estimate", "Vermont!!Margin of Error", "Vermont!!Percent", "Vermont!!Percent Margin of Error", "Virginia!!Estimate", "Virginia!!Margin of Error", "Virginia!!Percent", "Virginia!!Percent Margin of Error", "Washington!!Estimate", "Washington!!Margin of Error", "Washington!!Percent", "Washington!!Percent Margin of Error", "West Virginia!!Estimate", "West Virginia!!Margin of Error", "West Virginia!!Percent", "West Virginia!!Percent Margin of Error", "Wisconsin!!Estimate", "Wisconsin!!Margin of Error", "Wisconsin!!Percent", "Wisconsin!!Percent Margin of Error", "Wyoming!!Estimate", "Wyoming!!Margin of Error", "Wyoming!!Percent", "Wyoming!!Percent Margin of Error", "Puerto Rico!!Estimate", "Puerto Rico!!Margin of Error", "Puerto Rico!!Percent", "Puerto Rico!!Percent Margin of Error"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Reordered Columns", each ([Index] = 1 or [Index] = 3 or [Index] = 18 or [Index] = 19 or [Index] = 24 or [Index] = 46 or [Index] = 62 or [Index] = 93 or [Index] = 99)),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Filtered Rows", {"Index", "Label (Grouping)"}, "Attribute", "Value"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Unpivoted Other Columns", "Attribute", Splitter.SplitTextByDelimiter("!!", QuoteStyle.Csv), {"Attribute.1", "Attribute.2"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Attribute.1", type text}, {"Attribute.2", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Attribute.1", "State"}, {"Attribute.2", "Statistic"}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns", each ([#"Label (Grouping)"] <> "        Hispanic or Latino (of any race)" and [#"Label (Grouping)"] <> "            Asian" and [#"Label (Grouping)"] <> "            Black or African American" and [#"Label (Grouping)"] <> "            White alone")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "Metric", each if [Index] = 1 and [Statistic] = "Estimate"
+				    then "Population"
+				
+				else if [Index] = 3 and [Statistic] = "Estimate"
+				    then "Female_Count"
+				
+				else if [Index] = 18 and [Statistic] = "Estimate"
+				    then "Median_Age"
+				
+				else if [Index] = 19 and [Statistic] = "Percent"
+				    then "Under18_Pct"
+				
+				else if [Index] = 24 and [Statistic] = "Estimate"
+				    then "Age65Plus_Count"
+				
+				else if [Index] = 24 and [Statistic] = "Percent"
+				    then "Age65Plus_Pct"
+				
+				else null),
+				    #"Filtered Rows2" = Table.SelectRows(#"Added Custom", each ([Metric] <> null)),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows2",{{"Value", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type2",{"State", "Metric", "Value"}),
+				    #"Pivoted Column" = Table.Pivot(#"Removed Other Columns", List.Distinct(#"Removed Other Columns"[Metric]), "Metric", "Value"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Pivoted Column",{{"Population", Int64.Type}, {"Female_Count", Int64.Type}, {"Under18_Pct", type number}, {"Age65Plus_Count", Int64.Type}}),
+				    #"Filtered Rows3" = Table.SelectRows(#"Changed Type3", each ([State] <> "United States")),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows3", {"State"}, State_Code_Mapping, {"State_Name"}, "State_Code_Mapping", JoinKind.LeftOuter),
+				    #"Expanded State_Code_Mapping" = Table.ExpandTableColumn(#"Merged Queries", "State_Code_Mapping", {"State_Code"}, {"State_Code_Mapping.State_Code"}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Expanded State_Code_Mapping",{"State", "State_Code_Mapping.State_Code", "Population", "Female_Count", "Median_Age", "Under18_Pct", "Age65Plus_Count", "Age65Plus_Pct"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns1",{{"State_Code_Mapping.State_Code", "State_Code"}})
+				in
+				    #"Renamed Columns1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

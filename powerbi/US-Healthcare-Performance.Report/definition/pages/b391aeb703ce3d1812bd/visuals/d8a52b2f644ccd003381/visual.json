@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "d8a52b2f644ccd003381",
+  "position": {
+    "x": 23.470164599545296,
+    "y": 484.54552596070306,
+    "z": 12000,
+    "height": 88.107732640211509,
+    "width": 245.04963140558829,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Hospital"
+                    }
+                  },
+                  "Property": "Hospital Ownership"
+                }
+              },
+              "queryRef": "Dim_Hospital.Hospital Ownership",
+              "nativeQueryRef": "Hospital Ownership",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

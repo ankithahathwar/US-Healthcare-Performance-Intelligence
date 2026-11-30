@@ -1,0 +1,137 @@
+table Healthcare_Associated_Infections-State
+	lineageTag: 473e455b-00d3-490e-a5dd-ca1ad2b35ff1
+
+	column State
+		dataType: string
+		lineageTag: 82c237f8-18d2-47ce-a7ed-b7e0ec85ca23
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure ID'
+		dataType: string
+		lineageTag: 0124caf8-6a9d-4646-aaaa-e3e1278f1abf
+		summarizeBy: none
+		sourceColumn: Measure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure Name'
+		dataType: string
+		lineageTag: fc5ae48a-79af-4bce-8d99-09bba7ce2459
+		summarizeBy: none
+		sourceColumn: Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: double
+		lineageTag: 9973c195-f096-4167-92c5-e2c386d5957f
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Footnote
+		dataType: string
+		lineageTag: 31c853c9-d735-4c7d-82a1-ad3180664a3d
+		summarizeBy: none
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 914c2b73-5327-4c90-ad27-9842d7f49dcc
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: c473d13e-74fc-44e4-8d5b-b4b18993f2a9
+			defaultHierarchy: LocalDateTable_9be03d5e-5204-47fb-9f43-390b9570de97.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3db7b75a-4a24-474e-9099-cfe81edcfec3
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 81e51c08-ce72-4b1a-94a7-3bd694b94b05
+			defaultHierarchy: LocalDateTable_44bd1113-09ea-44fd-a42f-c9de6397c900.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'HAI Family' = ```
+			
+			VAR MeasureID =
+			    'Healthcare_Associated_Infections-State'[Measure ID]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        LEFT(MeasureID, 5) = "HAI_1", "CLABSI",
+			        LEFT(MeasureID, 5) = "HAI_2", "CAUTI",
+			        LEFT(MeasureID, 5) = "HAI_3", "SSI - Colon Surgery",
+			        LEFT(MeasureID, 5) = "HAI_4", "SSI - Abdominal Hysterectomy",
+			        LEFT(MeasureID, 5) = "HAI_5", "MRSA Bacteremia",
+			        LEFT(MeasureID, 5) = "HAI_6", "C. difficile",
+			        "Other"
+			    )
+			
+			```
+		lineageTag: e230e863-a46b-4dd6-9bce-4425c8e356a6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HAI Measure Type' = ```
+			
+			VAR MeasureID =
+			    'Healthcare_Associated_Infections-State'[Measure ID]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        CONTAINSSTRING(MeasureID, "CILOWER"), "Lower Confidence Limit",
+			        CONTAINSSTRING(MeasureID, "CIUPPER"), "Upper Confidence Limit",
+			        CONTAINSSTRING(MeasureID, "_SIR"), "Standardized Infection Ratio",
+			        "Other"
+			    )
+			
+			```
+		lineageTag: 75f25a2a-8095-4ecd-b0e5-d027543af779
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Healthcare_Associated_Infections-State = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Healthcare_Associated_Infections-State.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each true),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","Not Available",null,Replacer.ReplaceValue,{"Score"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Score", type number}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US"),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type with Locale1","",null,Replacer.ReplaceValue,{"Footnote"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

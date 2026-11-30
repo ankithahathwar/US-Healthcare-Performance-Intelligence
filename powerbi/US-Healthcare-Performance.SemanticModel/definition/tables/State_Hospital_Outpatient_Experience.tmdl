@@ -1,0 +1,108 @@
+table State_Hospital_Outpatient_Experience
+	lineageTag: 3f24e281-a994-4296-a8e7-2c02fdccc315
+
+	column State
+		dataType: string
+		lineageTag: bdf664b1-c8df-4aa5-b17b-9620aaedd4e3
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OAS CAHPS Measure ID'
+		dataType: string
+		lineageTag: 7c4d4ae5-32cd-4a0a-923e-30f65aac9059
+		summarizeBy: none
+		sourceColumn: OAS CAHPS Measure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OAS CAHPS Question'
+		dataType: string
+		lineageTag: fe25461e-c306-41b8-b47e-76f6c3a77a59
+		summarizeBy: none
+		sourceColumn: OAS CAHPS Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OAS CAHPS Answer Description'
+		dataType: string
+		lineageTag: 4bdbdb20-77f8-4d40-aced-e90737b0e9b0
+		summarizeBy: none
+		sourceColumn: OAS CAHPS Answer Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OAS CAHPS Answer Percent'
+		dataType: double
+		lineageTag: 50ccf538-5f49-4a62-bba3-8b8cf84d9ee6
+		summarizeBy: sum
+		sourceColumn: OAS CAHPS Answer Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'OAS CAHPS Answer Percent Footnote'
+		dataType: string
+		lineageTag: dab23661-ac2d-484b-9a57-648a9126a0f0
+		summarizeBy: none
+		sourceColumn: OAS CAHPS Answer Percent Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a971dca-6492-4693-be89-417c792667a7
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 5ce9f52e-d881-41ba-a11b-b48534e01cc9
+			defaultHierarchy: LocalDateTable_06e2224d-eed4-46fd-8d0a-0771668a096c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c0933d6c-f895-4c72-be6f-e683ee6763f3
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 510fb6db-b860-4efc-b2fa-d8644760eac4
+			defaultHierarchy: LocalDateTable_58c8955a-e798-4307-811d-c634df9a373c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition State_Hospital_Outpatient_Experience = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\OQR_OAS_CAHPS_STATE.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"OAS CAHPS Measure ID", type text}, {"OAS CAHPS Question", type text}, {"OAS CAHPS Answer Description", type text}, {"OAS CAHPS Answer Percent", type text}, {"OAS CAHPS Answer Percent Footnote", Int64.Type}, {"Start Date", type date}, {"End Date", type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Changed Type",{{"State", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"State", Text.Trim, type text}, {"OAS CAHPS Measure ID", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text",{{"OAS CAHPS Measure ID", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"OAS CAHPS Question", Text.Trim, type text}}),
+				    #"Cleaned Text2" = Table.TransformColumns(#"Trimmed Text1",{{"OAS CAHPS Question", Text.Clean, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Cleaned Text2","Not Available",null,Replacer.ReplaceValue,{"OAS CAHPS Answer Percent"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"OAS CAHPS Answer Percent", type number}, {"OAS CAHPS Answer Percent Footnote", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type1", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US")
+				in
+				    #"Changed Type with Locale1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

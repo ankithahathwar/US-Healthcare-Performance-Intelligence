@@ -1,0 +1,101 @@
+table Maternal_Health-State_2
+	lineageTag: 882a4e8b-c651-4072-8ec2-e2ed5d79bc3e
+
+	column State
+		dataType: string
+		lineageTag: 3077afbd-ed2d-4ba7-b75b-fe95a2bb9941
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure ID'
+		dataType: string
+		lineageTag: 2332d867-12e3-499f-86cf-ea09010e67e4
+		summarizeBy: none
+		sourceColumn: Measure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure Name'
+		dataType: string
+		lineageTag: ae23fdc7-76f1-411f-8617-9d041c51818b
+		summarizeBy: none
+		sourceColumn: Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: double
+		lineageTag: 6eb00e02-82ee-4b94-afe4-13de2833738b
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Footnote
+		dataType: string
+		lineageTag: b43fe944-47ea-4183-add1-980b61bc7ba6
+		summarizeBy: none
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58a286c9-3bb7-4f19-bad4-cff49301bbdf
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 4d31e83a-7451-40c9-8285-2d66628d9b15
+			defaultHierarchy: LocalDateTable_fd1fa937-25a9-4ad3-acc1-42080b6792f7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2f2668bc-e993-4924-9fd4-3dc820fcecde
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 6f3c16dc-8654-485d-ba97-a5399d39d9a4
+			defaultHierarchy: LocalDateTable_f21975ae-f512-46d8-bb41-a4f6cc2c39f4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Maternal_Health-State_2 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Maternal_Health-State_2.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Measure ID", type text}, {"Measure Name", type text}, {"Score", type text}, {"Footnote", Int64.Type}, {"Start Date", type date}, {"End Date", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"State", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"State", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text",{{"Measure ID", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"Measure ID", Text.Clean, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Cleaned Text1","Not Available",null,Replacer.ReplaceValue,{"Score"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Score", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows",{{"Footnote", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type2", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US")
+				in
+				    #"Changed Type with Locale1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

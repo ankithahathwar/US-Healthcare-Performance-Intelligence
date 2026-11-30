@@ -1,0 +1,89 @@
+table Medicare_Hospital_Spending_Per_Patient-State
+	lineageTag: 9167d09f-7ac2-4837-9c55-e858fab1ad61
+
+	column State
+		dataType: string
+		lineageTag: c14d082a-5e3c-4bfe-8396-95f15153fc5f
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Medicare_Spending_Ratio
+		dataType: double
+		lineageTag: da7228a1-0ec6-4c51-bec1-1b842171c300
+		summarizeBy: sum
+		sourceColumn: Medicare_Spending_Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Footnote
+		dataType: string
+		lineageTag: 6afa26e9-286a-48da-a69e-080aa65b0fc0
+		summarizeBy: none
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e39f814-9ccf-462a-b952-a35e6a40d18d
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: a9303d7e-8b71-4981-886f-01d6b5888917
+			defaultHierarchy: LocalDateTable_828ee17a-1e82-4b23-bc24-dc1c56ee1435.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36d8fd86-4ebd-4187-909e-f1201ce3e0f5
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 92f4f8ad-1048-4ea5-8d84-55f03e42c34a
+			defaultHierarchy: LocalDateTable_5e8635a1-49a0-4949-bc75-0ba4f84adee5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Medicare_Hospital_Spending_Per_Patient-State = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Medicare_Hospital_Spending_Per_Patient-State.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Measure ID", type text}, {"Measure Name", type text}, {"Score", type text}, {"Footnote", Int64.Type}, {"Start Date", type date}, {"End Date", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"State", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"State", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text",{{"Measure ID", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"Measure ID", Text.Clean, type text}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Cleaned Text1",{{"Measure Name", Text.Trim, type text}}),
+				    #"Cleaned Text2" = Table.TransformColumns(#"Trimmed Text2",{{"Measure Name", Text.Clean, type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Cleaned Text2", each true),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Footnote", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1","Not Available",null,Replacer.ReplaceValue,{"Score"}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Replaced Value", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type with Locale1",{{"Score", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Score", "Medicare_Spending_Ratio"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Measure ID", "Measure Name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

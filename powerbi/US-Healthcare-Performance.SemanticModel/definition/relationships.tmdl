@@ -1,0 +1,124 @@
+relationship b919a1e1-3d5b-4eee-9162-fc2ef446960f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Complications_and_Deaths-State.'Start Date'
+	toColumn: LocalDateTable_06c0f70a-cad7-476f-858d-d4b205554637.Date
+
+relationship ff1a7f26-c5dd-47e4-a636-a14495ab6046
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Complications_and_Deaths-State.'End Date'
+	toColumn: LocalDateTable_379ad9cc-fc26-4d76-8d31-42de6c9025f5.Date
+
+relationship 12b37a0c-7c8f-4756-bf5a-eb64fc46ab84
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inpatient_Patient_Experience.'Start Date'
+	toColumn: LocalDateTable_6b83a49d-d904-4ea5-8059-bb2d51dd25ef.Date
+
+relationship c473d13e-74fc-44e4-8d5b-b4b18993f2a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Healthcare_Associated_Infections-State.'Start Date'
+	toColumn: LocalDateTable_9be03d5e-5204-47fb-9f43-390b9570de97.Date
+
+relationship 81e51c08-ce72-4b1a-94a7-3bd694b94b05
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Healthcare_Associated_Infections-State.'End Date'
+	toColumn: LocalDateTable_44bd1113-09ea-44fd-a42f-c9de6397c900.Date
+
+relationship 4461dcc9-bbe3-40d6-97eb-a5e221a2c1ac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inpatient_Patient_Experience.'End Date'
+	toColumn: LocalDateTable_ec717983-66f8-4a82-8900-bb0ba2a0bea6.Date
+
+relationship 4d31e83a-7451-40c9-8285-2d66628d9b15
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Maternal_Health-State_2.'Start Date'
+	toColumn: LocalDateTable_fd1fa937-25a9-4ad3-acc1-42080b6792f7.Date
+
+relationship 6f3c16dc-8654-485d-ba97-a5399d39d9a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Maternal_Health-State_2.'End Date'
+	toColumn: LocalDateTable_f21975ae-f512-46d8-bb41-a4f6cc2c39f4.Date
+
+relationship a9303d7e-8b71-4981-886f-01d6b5888917
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Medicare_Hospital_Spending_Per_Patient-State.'Start Date'
+	toColumn: LocalDateTable_828ee17a-1e82-4b23-bc24-dc1c56ee1435.Date
+
+relationship 92f4f8ad-1048-4ea5-8d84-55f03e42c34a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Medicare_Hospital_Spending_Per_Patient-State.'End Date'
+	toColumn: LocalDateTable_5e8635a1-49a0-4949-bc75-0ba4f84adee5.Date
+
+relationship 5ce9f52e-d881-41ba-a11b-b48534e01cc9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: State_Hospital_Outpatient_Experience.'Start Date'
+	toColumn: LocalDateTable_06e2224d-eed4-46fd-8d0a-0771668a096c.Date
+
+relationship 510fb6db-b860-4efc-b2fa-d8644760eac4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: State_Hospital_Outpatient_Experience.'End Date'
+	toColumn: LocalDateTable_58c8955a-e798-4307-811d-c634df9a373c.Date
+
+relationship 503b4339-d542-486e-afe9-1d57f0fcad34
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Timely_and_Effective_Care-State.'Start Date'
+	toColumn: LocalDateTable_a3279842-ee01-4d0d-a30e-9b6a1ecd3dcf.Date
+
+relationship 76fc6822-3f4e-40d3-a0fc-dbccc7083000
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Timely_and_Effective_Care-State.'End Date'
+	toColumn: LocalDateTable_74232477-8d3b-4a98-be85-9093380e0ddc.Date
+
+relationship 92cc5d23-99f2-4bea-93ef-f9fa6630f362
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Unplanned_Hospital_Visits-State.'Start Date'
+	toColumn: LocalDateTable_2e1d8e9e-73a1-4d77-a32c-b1f2f55058c9.Date
+
+relationship c60bdfed-b700-4c8a-bcde-8bff1256bdea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Unplanned_Hospital_Visits-State.'End Date'
+	toColumn: LocalDateTable_c86f5c81-19bd-4e1f-98dd-25ad81b8fd07.Date
+
+relationship AutoDetected_664cdc87-9ceb-409f-8f8b-6a1368d58b0a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Fact_Hospital_Quality.'Facility ID'
+	toColumn: Dim_Hospital.'Facility ID'
+
+relationship b3a58755-63c6-3dee-bce5-5d9d640e78f1
+	fromColumn: Complications_and_Deaths-State.State
+	toColumn: dim_state.State_Code
+
+relationship aee18766-fc47-3774-7f58-a10ecf433e36
+	fromColumn: Inpatient_Patient_Experience.State
+	toColumn: dim_state.State_Code
+
+relationship 586b816e-e732-29fb-1d87-0f91c3dd770c
+	fromColumn: Healthcare_Associated_Infections-State.State
+	toColumn: dim_state.State_Code
+
+relationship 2671a2bd-aa2a-85ce-85ba-5b4c10bf4d84
+	fromColumn: Maternal_Health-State_2.State
+	toColumn: dim_state.State_Code
+
+relationship 52eb962a-314d-9cf2-7ac0-c1ae5d0d3ebd
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_state.State_Code
+	toColumn: Medicare_Hospital_Spending_Per_Patient-State.State
+
+relationship 78bd5f22-6afd-9388-793d-0ae0a4ff5e6b
+	fromColumn: State_Hospital_Outpatient_Experience.State
+	toColumn: dim_state.State_Code
+
+relationship 9568424c-86aa-cd95-f56e-b381752ed3f7
+	fromColumn: Unplanned_Hospital_Visits-State.State
+	toColumn: dim_state.State_Code
+
+relationship 76ac7e03-064d-445c-a7b7-90979e45c640
+	fromColumn: Timely_and_Effective_Care-State.State
+	toColumn: dim_state.State_Code
+
+relationship 7f3442a6-da2c-c2b4-924f-83f0d5e2fcaf
+	fromColumn: Dim_Hospital.State
+	toColumn: dim_state.State_Code
+

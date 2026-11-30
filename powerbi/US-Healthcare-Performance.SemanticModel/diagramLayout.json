@@ -1,0 +1,190 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 284.64353859111776,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 580.471385670646,
+            "y": 571.92837375192607
+          },
+          "nodeIndex": "Complications_and_Deaths-State",
+          "nodeLineageTag": "13a1f3b6-32fa-4ad1-90c6-7b9b3c20ab0c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1591.9617249172634,
+            "y": 0
+          },
+          "nodeIndex": "Inpatient_Patient_Experience",
+          "nodeLineageTag": "b4f8975c-27f1-4e38-90c6-a0da92a2d931",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 339.37780022176935
+          },
+          "nodeIndex": "Healthcare_Associated_Infections-State",
+          "nodeLineageTag": "473e455b-00d3-490e-a5dd-ca1ad2b35ff1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2142.7171306582113,
+            "y": 500.85409179033644
+          },
+          "nodeIndex": "Maternal_Health-State_2",
+          "nodeLineageTag": "882a4e8b-c651-4072-8ec2-e2ed5d79bc3e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1225.0955718996988,
+            "y": 1097.7823773173084
+          },
+          "nodeIndex": "Medicare_Hospital_Spending_Per_Patient-State",
+          "nodeLineageTag": "9167d09f-7ac2-4837-9c55-e858fab1ad61",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 804.96092065343692,
+            "y": 897.24628709943488
+          },
+          "nodeIndex": "State_Hospital_Outpatient_Experience",
+          "nodeLineageTag": "3f24e281-a994-4296-a8e7-2c02fdccc315",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1597.1673097652626,
+            "y": 328.8204758153953
+          },
+          "nodeIndex": "Timely_and_Effective_Care-State",
+          "nodeLineageTag": "0d123827-092f-4f72-9ca2-b995ea63a926",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 827.86567238691373,
+            "y": 0
+          },
+          "nodeIndex": "Unplanned_Hospital_Visits-State",
+          "nodeLineageTag": "92bc43cd-efa6-4342-98a7-f814e7999439",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1813.3795298717794,
+            "y": 764.40163564130307
+          },
+          "nodeIndex": "Dim_Hospital",
+          "nodeLineageTag": "65592390-c667-4f05-8294-1ed41220e6c5",
+          "size": {
+            "height": 300,
+            "width": 279.62657179943926
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2282.1265092631438,
+            "y": 800.236526958912
+          },
+          "nodeIndex": "Fact_Hospital_Quality",
+          "nodeLineageTag": "7f7fc221-e269-44d0-8694-c55a3a1accad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1311.0793117800722,
+            "y": 618.03254213929654
+          },
+          "nodeIndex": "dim_state",
+          "nodeLineageTag": "7c2f3dc9-5d44-4784-92fa-a752b4912fdf",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1985.6551235924978,
+            "y": 620.89118865865419
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "d46ec002-19a4-40ee-a18b-3ae9abd0efd1",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1985.6551235924978,
+            "y": 572.89118865865419
+          },
+          "nodeIndex": "Comp_Comparison_Category",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 31.384283767210192,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,234 @@
+table Fact_Hospital_Quality
+	lineageTag: 7f7fc221-e269-44d0-8694-c55a3a1accad
+
+	column 'Facility ID'
+		dataType: string
+		lineageTag: 72d23d37-b16a-4de2-94e4-15f43464d101
+		summarizeBy: none
+		sourceColumn: Facility ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MORT Group Measure Count'
+		dataType: string
+		lineageTag: dd663700-1a8a-4f85-81fe-54ebb67e447a
+		summarizeBy: none
+		sourceColumn: MORT Group Measure Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Facility MORT Measures'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1486e9e6-5b49-41e3-b0ff-bdd3ab56f129
+		summarizeBy: sum
+		sourceColumn: Count of Facility MORT Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of MORT Measures Better'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e67475b-bdcd-4145-801c-e6a254f9a50b
+		summarizeBy: sum
+		sourceColumn: Count of MORT Measures Better
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of MORT Measures No Different'
+		dataType: int64
+		formatString: 0
+		lineageTag: 73fc9604-af26-45b5-956d-5507045a0d9a
+		summarizeBy: sum
+		sourceColumn: Count of MORT Measures No Different
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of MORT Measures Worse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98d5c8a3-106c-4a77-9577-9d35877494c7
+		summarizeBy: sum
+		sourceColumn: Count of MORT Measures Worse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MORT Group Footnote'
+		dataType: string
+		lineageTag: d02e9ed3-91ea-4442-b5e3-9f20e25cbde5
+		summarizeBy: none
+		sourceColumn: MORT Group Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Safety Group Measure Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: ebaec21b-2c61-4859-8ce6-c8c0a5978956
+		summarizeBy: sum
+		sourceColumn: Safety Group Measure Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Facility Safety Measures'
+		dataType: int64
+		formatString: 0
+		lineageTag: 884dc42d-522a-4192-bf67-75dfb32f02b0
+		summarizeBy: sum
+		sourceColumn: Count of Facility Safety Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Safety Measures Better'
+		dataType: int64
+		formatString: 0
+		lineageTag: c84cd8e4-5b02-4cd2-8a49-d133a41aa821
+		summarizeBy: sum
+		sourceColumn: Count of Safety Measures Better
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Safety Measures No Different'
+		dataType: int64
+		formatString: 0
+		lineageTag: f1890eae-e62f-43c7-a150-ca280f4dacae
+		summarizeBy: sum
+		sourceColumn: Count of Safety Measures No Different
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Safety Measures Worse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90b12e77-194c-46c2-997d-0bbb7238f2df
+		summarizeBy: sum
+		sourceColumn: Count of Safety Measures Worse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Safety Group Footnote'
+		dataType: string
+		lineageTag: dc70d02d-7561-4a84-94ba-b4e04b98641d
+		summarizeBy: none
+		sourceColumn: Safety Group Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'READM Group Measure Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8194e04e-cce9-45f0-8c3f-11f69fd8dc3e
+		summarizeBy: sum
+		sourceColumn: READM Group Measure Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Facility READM Measures'
+		dataType: int64
+		formatString: 0
+		lineageTag: de9212d8-cd23-483c-9e23-e3f64e7c0cbe
+		summarizeBy: sum
+		sourceColumn: Count of Facility READM Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of READM Measures Better'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e364847-80fd-44d0-8eed-24bb1147c977
+		summarizeBy: sum
+		sourceColumn: Count of READM Measures Better
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of READM Measures No Different'
+		dataType: int64
+		formatString: 0
+		lineageTag: 92dc772e-443c-49d3-a172-5b6a5f65a4f0
+		summarizeBy: sum
+		sourceColumn: Count of READM Measures No Different
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of READM Measures Worse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cd27cce-247f-4474-9cf2-e3778809feba
+		summarizeBy: sum
+		sourceColumn: Count of READM Measures Worse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'READM Group Footnote'
+		dataType: string
+		lineageTag: 15728c92-fe54-4c42-912f-eb63a843a6eb
+		summarizeBy: none
+		sourceColumn: READM Group Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pt Exp Group Measure Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 36b2dd25-fc30-4b68-b24c-1eb92b917ab7
+		summarizeBy: sum
+		sourceColumn: Pt Exp Group Measure Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Facility Pt Exp Measures'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c77f17e-80df-4ba3-9ae8-c80811c8023b
+		summarizeBy: sum
+		sourceColumn: Count of Facility Pt Exp Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pt Exp Group Footnote'
+		dataType: string
+		lineageTag: 90a2b3d9-ed66-4046-a87f-af800b792925
+		summarizeBy: none
+		sourceColumn: Pt Exp Group Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TE Group Measure Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: c12ae44e-1310-45e9-9b53-59807e5ccd1c
+		summarizeBy: sum
+		sourceColumn: TE Group Measure Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count of Facility TE Measures'
+		dataType: int64
+		formatString: 0
+		lineageTag: 91c680ff-cf76-4759-a3ec-23e017ecbdfb
+		summarizeBy: sum
+		sourceColumn: Count of Facility TE Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TE Group Footnote'
+		dataType: string
+		lineageTag: 8532f81f-9fd3-4564-90bb-62f43b33377e
+		summarizeBy: none
+		sourceColumn: TE Group Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Hospital_Quality = m
+		mode: import
+		source =
+				let
+				    Source = Hospital_General_Information_2,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Facility Name", "Address", "City/Town", "State", "ZIP Code", "County/Parish", "Telephone Number", "Hospital Type", "Hospital Ownership", "Emergency Services", "Meets criteria for birthing friendly designation", "Hospital overall rating", "Hospital overall rating footnote"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

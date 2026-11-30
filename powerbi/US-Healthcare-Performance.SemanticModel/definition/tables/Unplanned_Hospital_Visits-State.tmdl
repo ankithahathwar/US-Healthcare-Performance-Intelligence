@@ -1,0 +1,131 @@
+table Unplanned_Hospital_Visits-State
+	lineageTag: 92bc43cd-efa6-4342-98a7-f814e7999439
+
+	column State
+		dataType: string
+		lineageTag: dc488bab-4ffa-481f-a7a3-2310d8a55242
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure ID'
+		dataType: string
+		lineageTag: 965f725e-f013-4355-b00b-bbd16c3f92a9
+		summarizeBy: none
+		sourceColumn: Measure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure Name'
+		dataType: string
+		lineageTag: 0d068a47-e422-4972-827e-5e9bf7a02c52
+		summarizeBy: none
+		sourceColumn: Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Hospitals Worse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5da7d99b-2a68-4ebd-9234-44db88cac7cd
+		summarizeBy: sum
+		sourceColumn: Number of Hospitals Worse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Hospitals Same'
+		dataType: int64
+		formatString: 0
+		lineageTag: db6bddc2-1ed3-40ca-867d-c9150b6383ac
+		summarizeBy: sum
+		sourceColumn: Number of Hospitals Same
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Hospitals Better'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14bfd532-3740-4658-b741-cebaef11b613
+		summarizeBy: sum
+		sourceColumn: Number of Hospitals Better
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Hospitals Too Few'
+		dataType: int64
+		formatString: 0
+		lineageTag: 69a8eab1-f4db-40e8-bee0-ea0bfe967866
+		summarizeBy: sum
+		sourceColumn: Number of Hospitals Too Few
+
+		annotation SummarizationSetBy = Automatic
+
+	column Footnote
+		dataType: string
+		lineageTag: 73eaa9dc-27de-4c6b-9e14-7c1d0d4786af
+		summarizeBy: none
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 526baf05-80b0-4293-bf62-55e2ffee12db
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 92cc5d23-99f2-4bea-93ef-f9fa6630f362
+			defaultHierarchy: LocalDateTable_2e1d8e9e-73a1-4d77-a32c-b1f2f55058c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9cb5b19b-dffa-4b3c-a209-4d32fba0d181
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: c60bdfed-b700-4c8a-bcde-8bff1256bdea
+			defaultHierarchy: LocalDateTable_c86f5c81-19bd-4e1f-98dd-25ad81b8fd07.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Unplanned_Hospital_Visits-State = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Unplanned_Hospital_Visits-State.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Measure ID", type text}, {"Measure Name", type text}, {"Number of Hospitals Worse", type text}, {"Number of Hospitals Same", type text}, {"Number of Hospitals Better", type text}, {"Number of Hospitals Too Few", type text}, {"Footnote", Int64.Type}, {"Start Date", type date}, {"End Date", type text}, {"Number of Hospitals Fewer", type text}, {"Number of Hospitals Average", type text}, {"Number of Hospitals More", type text}, {"Number of Hospitals Too Small", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"State", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"State", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text",{{"Measure ID", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"Measure ID", Text.Clean, type text}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Cleaned Text1",{{"Measure Name", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text2","Not Applicable",null,Replacer.ReplaceValue,{"Number of Hospitals Worse"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Worse"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1",{{"Number of Hospitals Worse", Int64.Type}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type1","Not Applicable",null,Replacer.ReplaceValue,{"Number of Hospitals Same", "Number of Hospitals Better", "Number of Hospitals Too Few"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Same", "Number of Hospitals Better", "Number of Hospitals Too Few"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value3",{{"Number of Hospitals Same", Int64.Type}, {"Number of Hospitals Better", Int64.Type}, {"Number of Hospitals Too Few", Int64.Type}, {"Footnote", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type2", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US"),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type with Locale1",{"Number of Hospitals Fewer", "Number of Hospitals Average", "Number of Hospitals More", "Number of Hospitals Too Small"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

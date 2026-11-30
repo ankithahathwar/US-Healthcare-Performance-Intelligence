@@ -1,0 +1,178 @@
+table Dim_Hospital
+	lineageTag: 65592390-c667-4f05-8294-1ed41220e6c5
+
+	column 'Facility ID'
+		dataType: string
+		lineageTag: 497a0345-2460-4be7-b950-0c7a8664a344
+		summarizeBy: none
+		sourceColumn: Facility ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility Name'
+		dataType: string
+		lineageTag: 4cef68f0-62e6-42ca-8653-810b80c0085b
+		summarizeBy: none
+		sourceColumn: Facility Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: b76223d9-d70d-48de-b355-c9c534841ef2
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City/Town
+		dataType: string
+		lineageTag: c624d6d4-e625-4374-90b2-94ea5d50af6b
+		summarizeBy: none
+		sourceColumn: City/Town
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d045cd80-3352-4279-85ac-f88253c98372
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ZIP Code'
+		dataType: string
+		lineageTag: 98d492d3-6596-42ce-8b18-3075f7436241
+		summarizeBy: none
+		sourceColumn: ZIP Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column County/Parish
+		dataType: string
+		lineageTag: ea4a900b-9464-47e2-8a57-e2ad09dc8959
+		summarizeBy: none
+		sourceColumn: County/Parish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Telephone Number'
+		dataType: string
+		lineageTag: 0d8f2f16-2c93-465a-9a02-107b2937bf24
+		summarizeBy: none
+		sourceColumn: Telephone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Type'
+		dataType: string
+		lineageTag: 25acf844-4ed3-4874-b382-e7eaa3c3dd35
+		summarizeBy: none
+		sourceColumn: Hospital Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Ownership'
+		dataType: string
+		lineageTag: 2407ea8b-9505-4e73-b64c-198f6436a4f1
+		summarizeBy: none
+		sourceColumn: Hospital Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Emergency Services'
+		dataType: string
+		lineageTag: f86c8d9a-4655-43f5-a807-88675cbeadce
+		summarizeBy: none
+		sourceColumn: Emergency Services
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meets criteria for birthing friendly designation'
+		dataType: string
+		lineageTag: 2139b834-e33a-4c3a-90e0-d7a7d0236c4b
+		summarizeBy: none
+		sourceColumn: Meets criteria for birthing friendly designation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital overall rating'
+		dataType: double
+		lineageTag: 25f19565-5294-4ba7-9622-d540cb80bddc
+		summarizeBy: sum
+		sourceColumn: Hospital overall rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital overall rating footnote'
+		dataType: string
+		lineageTag: 52f2dab3-299a-42d4-9135-83a9274a53dc
+		summarizeBy: none
+		sourceColumn: Hospital overall rating footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Rating Category' = ```
+			
+			VAR Rating =
+			    'Dim_Hospital'[Hospital overall rating]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Rating), "Not Rated",
+			        Rating = 1, "Very Low",
+			        Rating = 2, "Below Average",
+			        Rating = 3, "Average",
+			        Rating = 4, "Above Average",
+			        Rating = 5, "Excellent",
+			        "Check Rating"
+			    )
+			
+			```
+		lineageTag: 224e7ff7-73f1-4dea-ad42-b7903519c2f0
+		summarizeBy: none
+		sortByColumn: 'Hospital Rating Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Rating Sort' = ```
+			
+			VAR Rating =
+			    'Dim_Hospital'[Hospital overall rating]
+			RETURN
+			    IF(
+			        ISBLANK(Rating),
+			        0,
+			        IF(
+			            Rating >= 1 && Rating <= 5,
+			            Rating,
+			            -1
+			        )
+			    )
+			
+			```
+		lineageTag: 0b72e5c4-b612-44c8-9a26-514a06289b13
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Hospital = m
+		mode: import
+		source =
+				let
+				    Source = Hospital_General_Information_2,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Facility ID", "Facility Name", "Address", "City/Town", "State", "ZIP Code", "County/Parish", "Telephone Number", "Hospital Type", "Hospital Ownership", "Emergency Services", "Meets criteria for birthing friendly designation", "Hospital overall rating", "Hospital overall rating footnote"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

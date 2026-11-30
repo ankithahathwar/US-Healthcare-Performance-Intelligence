@@ -1,0 +1,171 @@
+expression raw_demo =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\population.csv"),[Delimiter=",", Columns=213, Encoding=65001, QuoteStyle=QuoteStyle.None])
+		in
+		    Source
+	lineageTag: aed3e588-dc08-46c1-a375-336341b73a1c
+	queryGroup: Raw&Exp
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Complications_and_Deaths-State (2)' =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Complications_and_Deaths-State.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Measure ID", type text}, {"Measure Name", type text}, {"Number of Hospitals Worse", type text}, {"Number of Hospitals Same", type text}, {"Number of Hospitals Better", type text}, {"Number of Hospitals Too Few", type text}, {"Footnote", Int64.Type}, {"Start Date", type date}, {"End Date", type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+		    #"Trimmed Text" = Table.TransformColumns(#"Filtered Rows",{{"State", Text.Trim, type text}}),
+		    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"State", Text.Clean, type text}}),
+		    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text",{{"Measure ID", Text.Trim, type text}}),
+		    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"Measure ID", Text.Clean, type text}, {"Measure Name", Text.Clean, type text}}),
+		    #"Trimmed Text2" = Table.TransformColumns(#"Cleaned Text1",{{"Measure Name", Text.Trim, type text}}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text2","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Worse"}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Number of Hospitals Worse", Int64.Type}}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type1","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Same"}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value1",{{"Number of Hospitals Same", Int64.Type}}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type2","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Better"}),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value2",{{"Number of Hospitals Better", Int64.Type}}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type3","Not Available",null,Replacer.ReplaceValue,{"Number of Hospitals Too Few"}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Replaced Value3",{{"Number of Hospitals Too Few", Int64.Type}}),
+		    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type4", {{"Start Date", type date}}, "en-US"),
+		    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US"),
+		    #"Grouped Rows" = Table.Group(#"Changed Type with Locale1", {"State", "Measure ID", "Start Date", "End Date"}, {{"Count", each Table.RowCount(_), Int64.Type}})
+		in
+		    #"Grouped Rows"
+	lineageTag: 97d31001-5afe-41dd-9d66-24be536b1619
+	queryGroup: Raw&Exp
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Hospital_General_Information_2 =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\Hospital_General_Information_2.csv"),[Delimiter=",", Columns=38, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Replaced Value12" = Table.ReplaceValue(#"Promoted Headers","",null,Replacer.ReplaceValue,{"Hospital overall rating footnote"}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Replaced Value12",{{"Facility Name", Text.Trim, type text}}),
+		    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"Facility Name", Text.Clean, type text}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Cleaned Text",{{"ZIP Code", type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true),
+		    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","Not Available",null,Replacer.ReplaceValue,{"Hospital overall rating"}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value",{{"Hospital overall rating", type number}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Changed Type2", each true),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Filtered Rows1","Not Available",null,Replacer.ReplaceValue,{"Count of Facility Safety Measures"}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Replaced Value1",{{"Count of Facility Safety Measures", Int64.Type}}),
+		    #"Replaced Value23" = Table.ReplaceValue(#"Changed Type4","Not Available",null,Replacer.ReplaceValue,{"Count of Facility MORT Measures"}),
+		    #"Changed Type15" = Table.TransformColumnTypes(#"Replaced Value23",{{"Count of Facility MORT Measures", Int64.Type}}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type15","Not Available",null,Replacer.ReplaceValue,{"Safety Group Measure Count"}),
+		    #"Changed Type5" = Table.TransformColumnTypes(#"Replaced Value2",{{"Count of Facility MORT Measures", Int64.Type}, {"Safety Group Measure Count", Int64.Type}}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type5","Not Applicable",null,Replacer.ReplaceValue,{"Count of Safety Measures Better"}),
+		    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Not Available",null,Replacer.ReplaceValue,{"Count of Safety Measures Better"}),
+		    #"Changed Type6" = Table.TransformColumnTypes(#"Replaced Value4",{{"Count of Safety Measures Better", Int64.Type}}),
+		    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type6","Not Available",null,Replacer.ReplaceValue,{"Count of Safety Measures No Different"}),
+		    #"Changed Type7" = Table.TransformColumnTypes(#"Replaced Value5",{{"Count of Safety Measures No Different", Int64.Type}}),
+		    #"Replaced Value6" = Table.ReplaceValue(#"Changed Type7","Not Available",null,Replacer.ReplaceValue,{"Count of Safety Measures Worse"}),
+		    #"Changed Type8" = Table.TransformColumnTypes(#"Replaced Value6",{{"Count of Safety Measures Worse", Int64.Type}}),
+		    #"Replaced Value7" = Table.ReplaceValue(#"Changed Type8","Not Available",null,Replacer.ReplaceValue,{"Count of Facility READM Measures"}),
+		    #"Changed Type9" = Table.TransformColumnTypes(#"Replaced Value7",{{"Count of Facility READM Measures", Int64.Type}}),
+		    #"Replaced Value8" = Table.ReplaceValue(#"Changed Type9","Not Available",null,Replacer.ReplaceValue,{"Count of READM Measures Better"}),
+		    #"Changed Type10" = Table.TransformColumnTypes(#"Replaced Value8",{{"Count of READM Measures Better", Int64.Type}}),
+		    #"Replaced Value9" = Table.ReplaceValue(#"Changed Type10","Not Available",null,Replacer.ReplaceValue,{"Count of READM Measures No Different", "Count of READM Measures Worse"}),
+		    #"Changed Type11" = Table.TransformColumnTypes(#"Replaced Value9",{{"Count of READM Measures No Different", Int64.Type}, {"Count of READM Measures Worse", Int64.Type}}),
+		    #"Replaced Value10" = Table.ReplaceValue(#"Changed Type11","Not Available",null,Replacer.ReplaceValue,{"Pt Exp Group Measure Count", "Count of Facility Pt Exp Measures"}),
+		    #"Changed Type12" = Table.TransformColumnTypes(#"Replaced Value10",{{"Pt Exp Group Measure Count", Int64.Type}, {"Count of Facility Pt Exp Measures", Int64.Type}}),
+		    #"Replaced Value11" = Table.ReplaceValue(#"Changed Type12","Not Available",null,Replacer.ReplaceValue,{"TE Group Measure Count", "Count of Facility TE Measures"}),
+		    #"Changed Type13" = Table.TransformColumnTypes(#"Replaced Value11",{{"TE Group Measure Count", Int64.Type}, {"Count of Facility TE Measures", Int64.Type}}),
+		    #"Replaced Value13" = Table.ReplaceValue(#"Changed Type13","",null,Replacer.ReplaceValue,{"Meets criteria for birthing friendly designation"}),
+		    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","Not Available",null,Replacer.ReplaceValue,{"MORT Group Measure Count"}),
+		    #"Replaced Value15" = Table.ReplaceValue(#"Replaced Value14","Not Available",null,Replacer.ReplaceValue,{"Count of MORT Measures Better"}),
+		    #"Replaced Value16" = Table.ReplaceValue(#"Replaced Value15","Not Available",null,Replacer.ReplaceValue,{"Count of MORT Measures No Different"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value16",{{"Count of MORT Measures Better", Int64.Type}, {"Count of MORT Measures No Different", Int64.Type}}),
+		    #"Replaced Value17" = Table.ReplaceValue(#"Changed Type","Not Available",null,Replacer.ReplaceValue,{"Count of MORT Measures Worse"}),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value17",{{"Count of MORT Measures Worse", Int64.Type}}),
+		    #"Replaced Value18" = Table.ReplaceValue(#"Changed Type3","",null,Replacer.ReplaceValue,{"MORT Group Footnote"}),
+		    #"Replaced Value19" = Table.ReplaceValue(#"Replaced Value18","",null,Replacer.ReplaceValue,{"Safety Group Footnote"}),
+		    #"Replaced Value20" = Table.ReplaceValue(#"Replaced Value19","Not Available",null,Replacer.ReplaceValue,{"READM Group Measure Count"}),
+		    #"Changed Type14" = Table.TransformColumnTypes(#"Replaced Value20",{{"READM Group Measure Count", Int64.Type}}),
+		    #"Replaced Value21" = Table.ReplaceValue(#"Changed Type14","",null,Replacer.ReplaceValue,{"READM Group Footnote"}),
+		    #"Replaced Value22" = Table.ReplaceValue(#"Replaced Value21","",null,Replacer.ReplaceValue,{"Pt Exp Group Footnote"})
+		in
+		    #"Replaced Value22"
+	lineageTag: 564723cb-8d84-48fe-ad45-a344f9421f72
+	queryGroup: Raw&Exp
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression State_Code_Mapping =
+		let
+		    Source = #table(
+		        type table [State_Name = text, State_Code = text],
+		        {
+		            {"Alabama", "AL"},
+		            {"Alaska", "AK"},
+		            {"Arizona", "AZ"},
+		            {"Arkansas", "AR"},
+		            {"California", "CA"},
+		            {"Colorado", "CO"},
+		            {"Connecticut", "CT"},
+		            {"Delaware", "DE"},
+		            {"Florida", "FL"},
+		            {"Georgia", "GA"},
+		            {"Hawaii", "HI"},
+		            {"Idaho", "ID"},
+		            {"Illinois", "IL"},
+		            {"Indiana", "IN"},
+		            {"Iowa", "IA"},
+		            {"Kansas", "KS"},
+		            {"Kentucky", "KY"},
+		            {"Louisiana", "LA"},
+		            {"Maine", "ME"},
+		            {"Maryland", "MD"},
+		            {"Massachusetts", "MA"},
+		            {"Michigan", "MI"},
+		            {"Minnesota", "MN"},
+		            {"Mississippi", "MS"},
+		            {"Missouri", "MO"},
+		            {"Montana", "MT"},
+		            {"Nebraska", "NE"},
+		            {"Nevada", "NV"},
+		            {"New Hampshire", "NH"},
+		            {"New Jersey", "NJ"},
+		            {"New Mexico", "NM"},
+		            {"New York", "NY"},
+		            {"North Carolina", "NC"},
+		            {"North Dakota", "ND"},
+		            {"Ohio", "OH"},
+		            {"Oklahoma", "OK"},
+		            {"Oregon", "OR"},
+		            {"Pennsylvania", "PA"},
+		            {"Rhode Island", "RI"},
+		            {"South Carolina", "SC"},
+		            {"South Dakota", "SD"},
+		            {"Tennessee", "TN"},
+		            {"Texas", "TX"},
+		            {"Utah", "UT"},
+		            {"Vermont", "VT"},
+		            {"Virginia", "VA"},
+		            {"Washington", "WA"},
+		            {"West Virginia", "WV"},
+		            {"Wisconsin", "WI"},
+		            {"Wyoming", "WY"},
+		            {"District of Columbia", "DC"},
+		            {"Puerto Rico", "PR"},
+		            {"Guam", "GU"},
+		            {"American Samoa", "AS"},
+		            {"Northern Mariana Islands", "MP"},
+		            {"U.S. Virgin Islands", "VI"}
+		        }
+		    )
+		in
+		    Source
+	lineageTag: 8a3235ea-64b3-4ca8-9963-43703cc7e3c8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

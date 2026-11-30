@@ -1,0 +1,627 @@
+table _Measures
+	lineageTag: d46ec002-19a4-40ee-a18b-3ae9abd0efd1
+
+	measure 'Total Hospitals' = ```
+			
+			DISTINCTCOUNT(
+			    'Dim_Hospital'[Facility ID]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 4ac38d4b-de55-41cb-9483-86741caa253e
+
+	measure 'Hospitals Rated' =
+			
+			CALCULATE(
+			    [Total Hospitals],
+			    FILTER(
+			        'Dim_Hospital',
+			        NOT ISBLANK('Dim_Hospital'[Hospital overall rating])
+			    )
+			)
+		formatString: 0
+		lineageTag: cff3cc10-cf84-4a80-ac57-e9ffff393b14
+
+	measure 'Average Hospital Rating' =
+			
+			AVERAGE('Dim_Hospital'[Hospital overall rating])
+		formatString: 0.00
+		lineageTag: bf9886d2-119a-40f7-b1b7-1c946ca8e12e
+
+	measure 'Excellent Hospitals' =
+			
+			CALCULATE(
+			    [Total Hospitals],
+			    'Dim_Hospital'[Hospital overall rating] = 5
+			)
+		formatString: 0
+		lineageTag: 1635042a-a5b6-41c8-aca1-9ce663df92e8
+
+	measure 'Above Average Hospitals' =
+			
+			CALCULATE(
+			    [Total Hospitals],
+			    'Dim_Hospital'[Hospital overall rating] >= 4
+			)
+		formatString: 0
+		lineageTag: bccd3e5c-17ff-486f-b49d-d228e1d96f0d
+
+	measure 'Rating Coverage %' =
+			
+			DIVIDE([Hospitals Rated], [Total Hospitals], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e6560f88-029a-4409-b09c-d00ebe0b06ad
+
+	measure 'Total Mortality Measures' =
+			
+			SUM('Fact_Hospital_Quality'[Count of Facility MORT Measures])
+		formatString: 0
+		lineageTag: fd2b4928-f101-4b74-884c-79bcae7b1e30
+
+	measure 'Mortality Measures Better' =
+			
+			SUM('Fact_Hospital_Quality'[Count of MORT Measures Better])
+		formatString: 0
+		lineageTag: b09d8841-b784-48a3-be3c-16062df888c0
+
+	measure 'Mortality Measures Worse' =
+			
+			SUM('Fact_Hospital_Quality'[Count of MORT Measures Worse])
+		formatString: 0
+		lineageTag: 4d3f055f-cdda-4715-80ba-08719bf93888
+
+	measure 'Mortality Better %' =
+			
+			DIVIDE(
+			    [Mortality Measures Better],
+			    [Total Mortality Measures],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 66aac679-9987-45cf-8105-9687906cfc49
+
+	measure 'Total Readmission Measures' =
+			
+			SUM('Fact_Hospital_Quality'[Count of Facility READM Measures])
+		formatString: 0
+		lineageTag: af6837e2-a840-4b4a-ac82-953d0e33f091
+
+	measure 'Hospitals by Ownership' =
+			
+			[Total Hospitals]
+		formatString: 0
+		lineageTag: 199fecb5-2999-4500-9de3-42b05e802bd1
+
+	measure 'Nurse Always Percentage' = ```
+			
+			CALCULATE(
+			    AVERAGE(
+			        'Inpatient_Patient_Experience'[HCAHPS Answer Percent]
+			    ),
+			    'Inpatient_Patient_Experience'[HCAHPS Measure ID]
+			        = "H_COMP_1_A_P"
+			)
+			
+			
+			```
+		lineageTag: 79105e33-a942-4978-a38d-b1c0e9a8a7bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HAI SIR' = ```
+			
+			CALCULATE(
+			    AVERAGE(
+			        'Healthcare_Associated_Infections-State'[Score]
+			    ),
+			    'Healthcare_Associated_Infections-State'[HAI Measure Type]
+			        = "Standardized Infection Ratio"
+			)
+			
+			```
+		formatString: 0.000
+		lineageTag: 8ebc8534-ba18-4d78-b37c-82dbbef0bbd4
+
+	measure 'HAI CI Lower' = ```
+			
+			CALCULATE(
+			    AVERAGE(
+			        'Healthcare_Associated_Infections-State'[Score]
+			    ),
+			    'Healthcare_Associated_Infections-State'[HAI Measure Type]
+			        = "Lower Confidence Limit"
+			)
+			
+			```
+		formatString: 0.000
+		lineageTag: 3082c7d5-299d-4f7e-b14b-2b8c41fd8607
+
+	measure 'HAI CI Upper' = ```
+			
+			CALCULATE(
+			    AVERAGE(
+			        'Healthcare_Associated_Infections-State'[Score]
+			    ),
+			    'Healthcare_Associated_Infections-State'[HAI Measure Type]
+			        = "Upper Confidence Limit"
+			)
+			
+			```
+		formatString: 0.000
+		lineageTag: 81ef5080-9052-4670-9125-622bbbe17609
+
+	measure 'HAI Benchmark Assessment' = ```
+			
+			VAR SIR_Value = [HAI SIR]
+			VAR Lower_CI = [HAI CI Lower]
+			VAR Upper_CI = [HAI CI Upper]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    ISBLANK(SIR_Value)
+			        || ISBLANK(Lower_CI)
+			        || ISBLANK(Upper_CI),
+			        BLANK(),
+			
+			    Lower_CI > 1,
+			        "Higher than Expected",
+			
+			    Upper_CI < 1,
+			        "Lower than Expected",
+			
+			    "Not Significantly Different"
+			)
+			
+			```
+		lineageTag: 6b3cf4fb-9533-4e36-87c2-11ec55761cf4
+
+	measure 'Complication Hospitals Worse' = ```
+			
+			SUM(
+			    'Complications_and_Deaths-State'[Number of Hospitals Worse]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5743fdb2-84ec-4573-8ce6-518f19fac5ab
+
+	measure 'Complication Hospitals Eligible' = ```
+			
+			SUM(
+			    'Complications_and_Deaths-State'[Number of Hospitals Better]
+			)
+			+
+			SUM(
+			    'Complications_and_Deaths-State'[Number of Hospitals Same]
+			)
+			+
+			SUM(
+			    'Complications_and_Deaths-State'[Number of Hospitals Worse]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 33fef76a-6076-49a2-9a80-4b3f22ad918e
+
+	measure 'Complication Worse %' = ```
+			
+			DIVIDE(
+			    [Complication Hospitals Worse],
+			    [Complication Hospitals Eligible],
+			    BLANK()
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6d3860fa-da62-44a0-981e-55d8e19c94a1
+
+	measure 'HAI States Reporting' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        'Healthcare_Associated_Infections-State'[State]
+			    ),
+			    'Healthcare_Associated_Infections-State'[HAI Measure Type]
+			        = "Standardized Infection Ratio",
+			    NOT ISBLANK(
+			        'Healthcare_Associated_Infections-State'[Score]
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ad43d2e7-2b34-4c54-9dc3-cf405914d71c
+
+	measure 'Maternal Average Score' = ```
+			
+			AVERAGE(
+			    'Maternal_Health-State_2'[Score]
+			)
+			
+			```
+		lineageTag: 8d524cc7-8539-40b6-8f2d-5f1c754994ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outpatient Average Answer Value' = ```
+			
+			AVERAGE(
+			    'State_Hospital_Outpatient_Experience'[OAS CAHPS Answer Percent]
+			)
+			
+			```
+		lineageTag: 38ce3874-7b2f-4543-867b-0c3328bad704
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ED Median Stay Minutes' = ```
+			
+			CALCULATE(
+			    AVERAGE(
+			        'Timely_and_Effective_Care-State'[Score]
+			    ),
+			    'Timely_and_Effective_Care-State'[Measure ID] = "OP_18a"
+			)
+			
+			
+			```
+		formatString: 0.00
+		lineageTag: 6973c48c-5aee-432a-ae1c-630ba4c3dba7
+
+	measure 'Readmission Worse Share old' = ```
+			
+			DIVIDE(
+			    SUM('Unplanned_Hospital_Visits-State'[Number of Hospitals Worse]),
+			    SUM('Unplanned_Hospital_Visits-State'[Number of Hospitals Better])
+			    + SUM('Unplanned_Hospital_Visits-State'[Number of Hospitals Same])
+			    + SUM('Unplanned_Hospital_Visits-State'[Number of Hospitals Worse])
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aebbfa52-e598-4927-bebf-450556c75b11
+
+	measure 'Readmission Better Count' =
+			
+			SUM('Fact_Hospital_Quality'[Count of READM Measures Better])
+		formatString: 0
+		lineageTag: dbe5b7bc-4ecf-4ea0-b753-5cf186c0c420
+
+	measure 'Readmission Same Count' =
+			
+			SUM('Fact_Hospital_Quality'[Count of READM Measures No Different])
+		formatString: 0
+		lineageTag: b276a384-3c65-46d0-b9fd-b2e3753afbed
+
+	measure 'Readmission Worse Count' =
+			
+			SUM('Fact_Hospital_Quality'[Count of READM Measures Worse])
+		formatString: 0
+		lineageTag: 4933f973-fdc4-485d-ae71-a7e901138be2
+
+	measure 'Readmission WorseShare' =
+			
+			DIVIDE(
+			    [Readmission Worse Count],
+			    [Readmission Better Count]
+			        + [Readmission Same Count]
+			        + [Readmission Worse Count]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bf8714c9-08ad-4735-a90d-fdb731365581
+
+	measure 'Readmission States Reported' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES('Dim_Hospital'[State]),
+			        CALCULATE(
+			            [Readmission Better Count]
+			            + [Readmission Same Count]
+			            + [Readmission Worse Count]
+			        ) > 0
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0a4683ff-9905-4c08-b9e2-e60c7ab8f044
+
+	measure 'Average Medicare Spending Ratio' =
+			
+			AVERAGE(
+			    'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			)
+		formatString: 0.0000
+		lineageTag: a13c5d7e-fe23-4162-b11b-8e1a6fbca4ad
+
+	measure 'States with Spending Data' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        'Medicare_Hospital_Spending_Per_Patient-State'[State]
+			    ),
+			    NOT(
+			        ISBLANK(
+			            'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 03c28aba-de3f-4575-ae2c-8698fc3c7662
+
+	measure 'Minimum Spending Ratio' =
+			
+			MIN(
+			    'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			)
+		lineageTag: 1873874d-bad2-4b4e-b8d4-169562efc926
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maximum Spending Ratio' =
+			
+			MAX(
+			    'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			)
+		lineageTag: 7da29365-f92f-422d-b8c5-06adda87eba2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'States Below Spending Reference' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(
+			            'Medicare_Hospital_Spending_Per_Patient-State'[State]
+			        ),
+			        CALCULATE(
+			            AVERAGE(
+			                'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			            )
+			        ) < 1
+			    )
+			)
+		formatString: 0
+		lineageTag: bccc8fb0-436b-45a6-bf5a-c6e9941ba6b6
+
+	measure 'States Above Spending Reference' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(
+			            'Medicare_Hospital_Spending_Per_Patient-State'[State]
+			        ),
+			        CALCULATE(
+			            AVERAGE(
+			                'Medicare_Hospital_Spending_Per_Patient-State'[Medicare_Spending_Ratio]
+			            )
+			        ) > 1
+			    )
+			)
+		formatString: 0
+		lineageTag: f4df3179-cf2a-46a8-b01e-f637a3cf1124
+
+	measure 'Total Population' = ```
+			
+			SUM('dim_state'[Population])
+			
+			```
+		formatString: 0
+		lineageTag: 590ea819-b473-4224-97a6-c30806de3f82
+
+	measure 'Population 65 Plus' = ```
+			
+			SUM('dim_state'[Age65Plus_Count])
+			
+			```
+		formatString: 0
+		lineageTag: 7f9d1033-e5e1-4cfd-877a-4059d6b46bb6
+
+	measure 'Population 65 Plus %' = ```
+			
+			DIVIDE(
+			    [Population 65 Plus],
+			    [Total Population]
+			)
+			
+			```
+		lineageTag: 390b5a7b-651f-43c7-8bcd-2f9f1f2c173f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hospitals per 100K' = ```
+			
+			DIVIDE(
+			    [Total Hospitals] * 100000,
+			    [Total Population]
+			)
+			
+			```
+		lineageTag: f4425a51-8253-494f-8629-6b74ebafe608
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Median Age' = ```
+			
+			AVERAGE('dim_state'[Median_Age])
+			
+			```
+		lineageTag: 9032f1d1-0c9b-428d-84df-73f50f5d50a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Female Population %' = ```
+			
+			DIVIDE(
+			    SUM('dim_state'[Female_Count]),
+			    [Total Population]
+			)
+			
+			```
+		lineageTag: 23bfb634-d8db-4b18-960e-18ad24efcd77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Under 18 Population %' = ```
+			
+			AVERAGE('dim_state'[Under18_Pct])
+			
+			```
+		lineageTag: 11f3b5a4-0c11-4907-8722-d5fdced3cd39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Birthing Friendly Hospitals' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Dim_Hospital'[Facility ID]),
+			    'Dim_Hospital'[Meets criteria for birthing friendly designation]
+			        = "Yes"
+			)
+		formatString: 0
+		lineageTag: 71babbbd-c1d0-463e-8fbc-90cc5660535b
+
+	measure 'HAI CI Lower1' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Healthcare_Associated_Infections-State'[HAI Family]
+			    ),
+			    CALCULATE(
+			        AVERAGE(
+			            'Healthcare_Associated_Infections-State'[Score]
+			        ),
+			        FILTER(
+			            ALL(
+			                'Healthcare_Associated_Infections-State'[Measure ID]
+			            ),
+			            RIGHT(
+			                'Healthcare_Associated_Infections-State'[Measure ID],
+			                8
+			            ) = "_CILOWER"
+			        )
+			    )
+			)
+		lineageTag: 7b18a3cf-ba3e-4a29-9bda-5905845c7a58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HAI CI Upper1' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Healthcare_Associated_Infections-State'[HAI Family]
+			    ),
+			    CALCULATE(
+			        AVERAGE(
+			            'Healthcare_Associated_Infections-State'[Score]
+			        ),
+			        FILTER(
+			            ALL(
+			                'Healthcare_Associated_Infections-State'[Measure ID]
+			            ),
+			            RIGHT(
+			                'Healthcare_Associated_Infections-State'[Measure ID],
+			                8
+			            ) = "_CIUPPER"
+			        )
+			    )
+			)
+		lineageTag: b7ac88b2-1b4a-47ce-a46e-399d2071c3e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Comp Category Hospital Count' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Complications_and_Deaths-State'[Measure ID]
+			    ),
+			    SWITCH(
+			        SELECTEDVALUE(
+			            'Comp_Comparison_Category'[Category]
+			        ),
+			        "Better",
+			            SUM(
+			                'Complications_and_Deaths-State'[Number of Hospitals Better]
+			            ),
+			        "Same",
+			            SUM(
+			                'Complications_and_Deaths-State'[Number of Hospitals Same]
+			            ),
+			        "Worse",
+			            SUM(
+			                'Complications_and_Deaths-State'[Number of Hospitals Worse]
+			            )
+			    )
+			)
+		formatString: 0
+		lineageTag: 7c1ec4b6-1914-4afa-a148-0c1d9332e0c3
+
+	measure 'Cost Quality Segment' =
+			
+			VAR Spending = [Average Medicare Spending Ratio]
+			VAR Rating = [Average Hospital Rating]
+			VAR BenchmarkRating =
+			    CALCULATE(
+			        [Average Hospital Rating],
+			        ALLSELECTED('dim_state'[State])
+			    )
+			RETURN
+			IF(
+			    ISBLANK(Spending)
+			        || ISBLANK(Rating)
+			        || ISBLANK(BenchmarkRating),
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        Spending < 1 && Rating >= BenchmarkRating,
+			            "Lower spending | Higher rating",
+			        Spending >= 1 && Rating >= BenchmarkRating,
+			            "Higher spending | Higher rating",
+			        Spending < 1 && Rating < BenchmarkRating,
+			            "Lower spending | Lower rating",
+			        "Higher spending | Lower rating"
+			    )
+			)
+		lineageTag: ab89ca9d-e155-47b0-8e1a-02b357a1e883
+
+	measure 'All-State Nurse Always Benchmark' =
+			
+			AVERAGEX(
+			    ALL('dim_state'[State]),
+			    CALCULATE(
+			        [Nurse Always Percentage]
+			    )
+			)
+		lineageTag: 63a769af-0480-4b85-a10d-57d7129de9e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Temporary
+		dataType: string
+		isHidden
+		lineageTag: fb2077a6-382b-47b9-b330-69d3eae61756
+		summarizeBy: none
+		sourceColumn: Temporary
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Temporary = _t])
+				in
+				  Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Raw&Exp
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["raw_demo","dim_state","Complications_and_Deaths-State","Complications_and_Deaths-State (2)","Inpatient_Patient_Experience","Healthcare_Associated_Infections-State","Hospital_General_Information_2","Maternal_Health-State_2","Medicare_Hospital_Spending_Per_Patient-State","State_Hospital_Outpatient_Experience","Timely_and_Effective_Care-State","Unplanned_Hospital_Visits-State","State_Code_Mapping","Dim_Hospital","Fact_Hospital_Quality","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_state
+ref table Complications_and_Deaths-State
+ref table DateTableTemplate_95faafcc-53e0-4816-b960-f0824ffccfaf
+ref table LocalDateTable_06c0f70a-cad7-476f-858d-d4b205554637
+ref table LocalDateTable_379ad9cc-fc26-4d76-8d31-42de6c9025f5
+ref table Inpatient_Patient_Experience
+ref table LocalDateTable_6b83a49d-d904-4ea5-8059-bb2d51dd25ef
+ref table Healthcare_Associated_Infections-State
+ref table LocalDateTable_9be03d5e-5204-47fb-9f43-390b9570de97
+ref table LocalDateTable_44bd1113-09ea-44fd-a42f-c9de6397c900
+ref table LocalDateTable_ec717983-66f8-4a82-8900-bb0ba2a0bea6
+ref table Maternal_Health-State_2
+ref table LocalDateTable_fd1fa937-25a9-4ad3-acc1-42080b6792f7
+ref table LocalDateTable_f21975ae-f512-46d8-bb41-a4f6cc2c39f4
+ref table Medicare_Hospital_Spending_Per_Patient-State
+ref table LocalDateTable_828ee17a-1e82-4b23-bc24-dc1c56ee1435
+ref table LocalDateTable_5e8635a1-49a0-4949-bc75-0ba4f84adee5
+ref table State_Hospital_Outpatient_Experience
+ref table LocalDateTable_06e2224d-eed4-46fd-8d0a-0771668a096c
+ref table LocalDateTable_58c8955a-e798-4307-811d-c634df9a373c
+ref table Timely_and_Effective_Care-State
+ref table LocalDateTable_a3279842-ee01-4d0d-a30e-9b6a1ecd3dcf
+ref table LocalDateTable_74232477-8d3b-4a98-be85-9093380e0ddc
+ref table Unplanned_Hospital_Visits-State
+ref table LocalDateTable_2e1d8e9e-73a1-4d77-a32c-b1f2f55058c9
+ref table LocalDateTable_c86f5c81-19bd-4e1f-98dd-25ad81b8fd07
+ref table Dim_Hospital
+ref table Fact_Hospital_Quality
+ref table _Measures
+ref table Comp_Comparison_Category
+
+ref cultureInfo en-US
+

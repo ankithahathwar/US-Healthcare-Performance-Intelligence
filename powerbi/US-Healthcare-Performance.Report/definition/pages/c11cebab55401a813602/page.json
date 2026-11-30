@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c11cebab55401a813602",
+  "displayName": "04 Care Effectiveness",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "182L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "3337bb54fdd6d7f2a78b",
+      "target": "289ea5feba3976aa5ae8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3337bb54fdd6d7f2a78b",
+      "target": "c32c01a1247a35ad476e",
+      "type": "NoFilter"
+    }
+  ]
+}

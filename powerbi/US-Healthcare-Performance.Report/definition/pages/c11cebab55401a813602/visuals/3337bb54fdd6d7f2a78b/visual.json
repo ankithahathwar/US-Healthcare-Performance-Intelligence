@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "3337bb54fdd6d7f2a78b",
+  "position": {
+    "x": 81.5612360204997,
+    "y": 428.04070088891518,
+    "z": 10000,
+    "height": 88.580987412432307,
+    "width": 245.30119591135102,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Unplanned_Hospital_Visits-State"
+                    }
+                  },
+                  "Property": "Measure ID"
+                }
+              },
+              "queryRef": "Unplanned_Hospital_Visits-State.Measure ID",
+              "nativeQueryRef": "Readmission Measure ",
+              "active": true,
+              "displayName": "Readmission Measure "
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

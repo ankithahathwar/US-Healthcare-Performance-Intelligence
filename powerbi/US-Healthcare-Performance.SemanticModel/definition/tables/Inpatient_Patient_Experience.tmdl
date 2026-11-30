@@ -1,0 +1,102 @@
+table Inpatient_Patient_Experience
+	lineageTag: b4f8975c-27f1-4e38-90c6-a0da92a2d931
+
+	column State
+		dataType: string
+		lineageTag: 2b2a0925-b373-4d72-8815-17a0d320f145
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HCAHPS Measure ID'
+		dataType: string
+		lineageTag: bc7cbdc4-dcde-470b-89cf-0fc737609fe7
+		summarizeBy: none
+		sourceColumn: HCAHPS Measure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HCAHPS Question'
+		dataType: string
+		lineageTag: 617b8993-12e5-4895-86e6-b0191d88d1f6
+		summarizeBy: none
+		sourceColumn: HCAHPS Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HCAHPS Answer Description'
+		dataType: string
+		lineageTag: 95edf633-0aea-462d-8e56-d36c5de81c45
+		summarizeBy: none
+		sourceColumn: HCAHPS Answer Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HCAHPS Answer Percent'
+		dataType: double
+		lineageTag: 1340dd05-e71d-4064-96f3-2ca5fb8a9778
+		summarizeBy: sum
+		sourceColumn: HCAHPS Answer Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Footnote
+		dataType: string
+		lineageTag: f3e2fb00-1209-408d-b06b-8f80082e759b
+		summarizeBy: none
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11cb861c-61a5-4f0c-ac67-a045e9ba6db6
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 12b37a0c-7c8f-4756-bf5a-eb64fc46ab84
+			defaultHierarchy: LocalDateTable_6b83a49d-d904-4ea5-8059-bb2d51dd25ef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3f63a6bd-002d-42e5-93bb-1a8572c426aa
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 4461dcc9-bbe3-40d6-97eb-a5e221a2c1ac
+			defaultHierarchy: LocalDateTable_ec717983-66f8-4a82-8900-bb0ba2a0bea6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Inpatient_Patient_Experience = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ankitha Hathwar\OneDrive\Documents\cms_hospitals\HCAHPS-State.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","Not Available",null,Replacer.ReplaceValue,{"HCAHPS Answer Percent"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"HCAHPS Answer Percent", type number}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Start Date", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"End Date", type date}}, "en-US")
+				in
+				    #"Changed Type with Locale1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

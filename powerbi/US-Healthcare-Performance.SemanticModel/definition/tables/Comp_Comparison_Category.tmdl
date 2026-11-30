@@ -1,0 +1,26 @@
+table Comp_Comparison_Category
+	lineageTag: 990410d5-37c6-41c9-a96e-47cd398c419f
+
+	column Category
+		lineageTag: 14d50d53-a1e5-4c3d-acd2-3ab121573c54
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Comp_Comparison_Category = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Category", STRING,
+				    {
+				        {"Better"},
+				        {"Same"},
+				        {"Worse"}
+				    }
+				)
+
+	annotation PBI_Id = 4cd12291124244749a01a8a3ef93b9fb
+
